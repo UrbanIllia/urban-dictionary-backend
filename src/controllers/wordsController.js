@@ -9,7 +9,8 @@ const getAllWords = async (req, res) => {
     translation,
     learned,
     it,
-    irregular_verb AS "irregularVerb"
+    irregular_verb AS "irregularVerb",
+    created_at AS "createdAt"
   FROM words
   WHERE user_id = $1
   ORDER BY id`,

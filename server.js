@@ -7,11 +7,18 @@ const session = require('express-session');
 const pgSession = require('connect-pg-simple')(session);
 
 const app = express();
-const PORT = 5000;
+// const PORT = 5000;
+const PORT = process.env.PORT || 5000;
 
+// app.use(
+//   cors({
+//     origin: 'http://localhost:3000',
+//     credentials: true,
+//   })
+// );
 app.use(
   cors({
-    origin: 'http://localhost:3000',
+    origin: ['http://localhost:3000', process.env.FRONTEND_URL].filter(Boolean),
     credentials: true,
   })
 );
@@ -67,6 +74,10 @@ app.get('/api/db-test', async (req, res) => {
 app.use('/api/auth', authRouter);
 app.use('/api/words', wordsRouter);
 
-app.listen(PORT, () => {
-  console.log(`English Dictionary API listening at http://localhost:${PORT}`);
+// app.listen(PORT, () => {
+//   console.log(`English Dictionary API listening at http://localhost:${PORT}`);
+// });
+
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`English Dictionary API listening on port ${PORT}`);
 });
